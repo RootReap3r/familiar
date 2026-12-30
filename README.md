@@ -6,7 +6,7 @@
 
 **A tiny warrior woman to keep you company in [Claude Code](https://claude.com/claude-code).**
 
-She stands beside your prompt, flaps, blinks, and smiles when the work is done.
+A pixel-art pet for your terminal: she stands at the bottom right, beside your prompt, flaps, blinks, and smiles when the work is done.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Seven characters](https://img.shields.io/badge/characters-7-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
 
@@ -76,6 +76,16 @@ She is small enough to read in a few minutes, and she keeps to herself:
 - **She never holds up an answer.** She redraws once a second and nothing waits for her.
 
 Found a problem? [Report it privately](https://github.com/RootReap3r/familiar/security/advisories/new). To remove her: `/plugin uninstall familiar@familiar`.
+
+## Questions
+
+**How do I add a pet, buddy or mascot to Claude Code?** Install this plugin with the line under [Summon her](#summon-her). There is nothing to set up.
+
+**Can I have a different character than the built-in `/buddy`?** Yes. While a familiar is out she takes that spot, and `/familiar off` gives it back.
+
+**Does it slow Claude Code down?** Not noticeably: working out a picture takes a fraction of a millisecond, once a second.
+
+**I can't see her.** She needs the terminal's fullscreen layout or the desktop app's Code tab, and a window with room to spare. Try `/familiar mini`, or `/reload-plugins`.
 
 ## Draw your own
 

@@ -7,7 +7,8 @@
     {
       "name": "familiar",
       "source": "./",
-      "description": "Seven grimdark pixel-art warrior women to keep you company beside the prompt"
+      "description": "A pixel-art companion for Claude Code: a fairy, demoness, angel, machine priestess, banshee, gorgon or vampire who stands beside your prompt"
     }
-  ]
+  ],
+  "description": "Familiar, a pixel-art companion for Claude Code"
 }

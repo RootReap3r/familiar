@@ -1,11 +1,26 @@
 {
   "name": "familiar",
   "version": "1.0.0",
-  "description": "Seven grimdark pixel-art warrior women to keep you company beside the prompt",
+  "description": "A pixel-art companion for Claude Code: a fairy, demoness, angel, machine priestess, banshee, gorgon or vampire who stands beside your prompt",
   "author": {
     "name": "RootReap3r"
   },
   "license": "MIT",
   "homepage": "https://github.com/RootReap3r/familiar",
-  "types": "./types/index.d.ts"
+  "types": "./types/index.d.ts",
+  "displayName": "Familiar",
+  "repository": "https://github.com/RootReap3r/familiar",
+  "keywords": [
+    "pet",
+    "buddy",
+    "companion",
+    "mascot",
+    "familiar",
+    "virtual-pet",
+    "pixel-art",
+    "ascii-art",
+    "terminal",
+    "fun",
+    "fantasy"
+  ]
 }
