@@ -1,0 +1,11 @@
+{
+  "name": "familiar",
+  "version": "1.0.0",
+  "description": "Seven grimdark pixel-art warrior women to keep you company beside the prompt",
+  "author": {
+    "name": "RootReap3r"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/RootReap3r/familiar",
+  "types": "./types/index.d.ts"
+}

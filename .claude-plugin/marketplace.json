@@ -1,0 +1,13 @@
+{
+  "name": "familiar",
+  "owner": {
+    "name": "RootReap3r"
+  },
+  "plugins": [
+    {
+      "name": "familiar",
+      "source": "./",
+      "description": "Seven grimdark pixel-art warrior women to keep you company beside the prompt"
+    }
+  ]
+}

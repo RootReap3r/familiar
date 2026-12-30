@@ -1,0 +1,162 @@
+// @ts-nocheck: plain drawing code, shared with previews
+// Grimdark pixel art. Each layer is a left half (the right is its mirror) plus
+// a palette; weapons are drawn on one side. Two pixels share a character cell.
+export const COMPANIONS = ["fairy", "demoness", "angel", "priestess", "banshee", "gorgon", "vampire"];
+export const ART_W = 28, ART_H = 24, MINI_W = 20, MINI_H = 16;
+const at = (first, rows) => Object.fromEntries(rows.map((r, i) => [first + i, r]));
+// h H k hair, s S skin, e brow, i eye, w glint, m mouth, A B armour, T trim,
+// b blush, g gem, c C cloth, W V v wings, x y z horns, halo or crown
+const BIG = {
+  w: ART_W, h: ART_H, step: 2,
+  body: at(2, [
+    ".........hhhhh",
+    "........hhhkkk",
+    ".......hhhhhhh",
+    ".......hhhhsss",
+    ".......hheeess",
+    ".......hhswiss",
+    ".......hhsiiss",
+    ".......hhbssss",
+    ".......hhssssm",
+    ".......hhhssss",
+    "......TThhhHSS",
+    ".....TAAhhhTTT",
+    ".....TABhhhAAA",
+    "......TThhhHAg",
+    "......AA.hhBAA",
+    "......AB.hhH.A",
+    "......sS.hH.TT",
+    "..........AAcc",
+    ".........AAAcc",
+    "........AAABcC",
+    ".......TTTTBcC",
+    "..........AA..",
+  ]),
+  faces: {
+    open: {},
+    closed: at(6, [".......hhsssss", ".......hhsssss", ".......hheeess"]),
+    happy: at(6, [".......hhsssss", ".......hhseess", ".......hhesses"]),
+  },
+  wings: {
+    vampire: at(8, ["....WV........", "....WVV.......", "....WVVV......", ".....WVVV.....", ".....WWVVV....", "....WWWWVVV...", "....WWWVVVV...", "...WWWWVVVV...", "...WWWVVVVV...", "..WWWWVVVVV...", "..WWWWVVVVVV..", ".WWWWVVVVVVV..", ".WWWWVVVVVVV..", ".WWWVVVVVVV...", "WWWWVVVVVV....", "WW.WW.WW.W...."]),
+    priestess: at(2, ["v.v...........", "VWV...........", ".VW...........", "..VW..........", "...VW.........", "...VW.........", "..VW..........", "..VW..........", "...VWW........", "....VVWW......", "......VVWW....", "..............", ".......VVW....", "...VVVVW......", "..VW..........", ".VW...........", "vWv...........", "V.V..........."]),
+    banshee: at(3, ["....WW........", "..WWVW........", ".WVVVVW.......", "WVvVVVVW......", "WVvvVVVW......", ".WVvvVVVW.....", "..WVVvVVW.....", ".WVVvVVVW.....", "WVVvVVVW......", "WVvVVVW.......", ".WVvVW........", "..WVVW........", ".WVVW.........", "WVW...........", ".W............"]),
+    gorgon: at(3, ["..VV..........", ".VyVV.........", ".z..VV........", "VV...VVV......", "yVV...WVV.....", "z.VV..WWV.....", "..WVVVVV......", "...WWVVVV.....", "..VV..WWVV....", ".VyVV...WV....", ".z.WVV.WVV....", "....WVVVV.....", ".....WWWV....."]),
+    fairy: at(3, ["WW............", "WVWW..........", "WVVVWW........", "WVvvVVWW......", ".WVvyvVVW.....", ".WVVvvVVVW....", "..WVVVVVVW....", "...WWVVVVW....", "....WVVVW.....", "...WVVVVW.....", "..WVvvVW......", "..WVyvVW......", "..WVvVW.......", "...WVW........", "...WW.........", "...W.........."]),
+    angel: at(2, ["..WW..........", ".WVVWW........", "WVVVVVWW......", "WVVVVVVVWW....", "WVvVVVVVVW....", "WVvVvVVVVW....", "WVvVvVvVVW....", "WVvVvVvVVW....", ".WvVvVvVVW....", ".WvWvVvVVW....", ".W.WvVvVW.....", "...WvWvVW.....", "...W.WvW......", ".....WvW......", ".....WW......."]),
+    demoness: at(2, ["W.............", "WW............", "WVW...........", "WVVWW.........", "WVVVVWW.......", "WVvVVVVWW.....", "WVvVvVVVVW....", "WVvVvVvVVW....", "WVvVvVvVVW....", "WVvVvVvVVW....", "WWvVvVvVW.....", "W.WvWVvVW.....", "W..WW.WvW.....", "...W...WW.....", ".......W......"]),
+  },
+  extras: {
+    vampire: at(0, [".............x", "..........x.xg"]),
+    priestess: at(0, [".......xx..xx.", ".......xxxxxxx", "......xx......"]),
+    banshee: at(0, [".......h..h..h", "........hhhhhh"]),
+    gorgon: at(0, []),
+    fairy: at(0, [".......x...x..", "........x..xx.", ".........xzxxz"]),
+    angel: at(0, [".......x..x..x", "........xxxxxx", ".......xx....."]),
+    demoness: at(0, [".....x........", ".....xx.......", ".....xxx......", "......yxx.....", ".......yyx...."]),
+  },
+  weapon: {
+    vampire: [["l", 22, 5, 16], ["p", 21, 17, 17], ["p", 22, 17, 17], ["p", 23, 17, 17], ["n", 22, 18, 19], ["p", 22, 20, 20]],
+    priestess: [["n", 22, 5, 23], ["l", 21, 1, 5], ["l", 22, 1, 5], ["l", 23, 1, 5], ["l", 20, 3, 3], ["l", 24, 3, 3], ["l", 22, 0, 6], ["q", 22, 3, 3]],
+    banshee: [["n", 22, 16, 17], ["p", 21, 18, 18], ["p", 22, 18, 18], ["p", 23, 18, 18], ["l", 21, 19, 21], ["l", 22, 19, 21], ["l", 23, 19, 21], ["q", 22, 19, 20], ["p", 22, 22, 22]],
+    gorgon: [["n", 22, 7, 23], ["l", 20, 2, 5], ["l", 22, 1, 5], ["l", 24, 2, 5], ["p", 20, 6, 6], ["p", 21, 6, 6], ["p", 22, 6, 6], ["p", 23, 6, 6], ["p", 24, 6, 6]],
+    fairy: [["n", 22, 7, 23], ["l", 22, 2, 6], ["l", 21, 3, 5], ["l", 23, 3, 5], ["q", 22, 4, 4]],
+    angel: [["l", 22, 4, 17], ["q", 23, 5, 17], ["p", 21, 18, 18], ["p", 22, 18, 18], ["p", 23, 18, 18], ["p", 24, 18, 18], ["n", 22, 19, 21], ["p", 22, 22, 22]],
+    demoness: [["n", 22, 3, 23], ["l", 23, 3, 9], ["l", 24, 2, 10], ["q", 25, 2, 10], ["l", 21, 5, 7], ["p", 22, 2, 2]],
+  },
+  // drawn last, one set for each beat; "_" rubs out
+  over: {
+    vampire: [{ ...at(1, ["y...y.........", "yyzyy.........", ".y.y.........."]), ...at(5, [".............h"]) }, { ...at(2, [".yzy..........", "yy.yy........."]), ...at(5, [".............h"]) }],
+    banshee: [{ ...at(21, [".......AAAABcA", ".......A_A_A_B", "........_A__B_"]) }, { ...at(21, ["........AAABcA", ".......A_AA_B_", ".......A__A__B"]) }],
+    gorgon: [{ ...at(0, ["......VV..VV..", "......yVV.yVV.", "........VV.VVV"]), ...at(6, [".......k......", "........k.....", ".......k......", "........k.....", ".......k......", "........k.....", "..............", "........k.....", ".........k....", "..........k..."]) }, { ...at(0, ["........VV..VV", "........yVV.yV", ".......VV.VVVV"]), ...at(6, ["........k.....", ".......k......", "........k.....", ".......k......", "........k.....", ".......k......", "..............", ".........k....", "........k.....", ".........k...."]) }],
+  },
+  spots: {"vampire": [["m", 12, 10, 10], ["m", 15, 10, 10], ["w", 12, 11, 11], ["w", 15, 11, 11]], "priestess": [["n", 15, 7, 9], ["n", 16, 7, 9], ["n", 17, 7, 9], ["n", 18, 8, 8], ["z", 16, 8, 8], ["z", 17, 8, 8]]},
+};
+const MINI = {
+  w: MINI_W, h: MINI_H, step: 1,
+  body: at(2, [
+    "......hhhh",
+    ".....hhhkk",
+    ".....hhses",
+    ".....hhsis",
+    ".....hhbss",
+    ".....hhssm",
+    "....ThhHss",
+    "...TAhhTTT",
+    "....AhhHAg",
+    "....ThhBAA",
+    "....shH.TT",
+    "......AAcc",
+    ".....AABcC",
+    "....TTTBcC",
+  ]),
+  faces: {
+    open: {},
+    closed: at(4, [".....hhsss", ".....hhees"]),
+    happy: at(4, [".....hhses", ".....hhess"]),
+  },
+  wings: {
+    vampire: at(5, ["..WV......", "..WVV.....", "..WWVV....", "..WWWVV...", "..WWVVV...", ".WWWVVV...", ".WWVVVV...", ".WWVVVVV..", "WWWVVVV...", "WWVVVVV...", "W.WW.W...."]),
+    priestess: at(1, ["v.v.......", "VWV.......", ".VW.......", "..VW......", "..VW......", ".VW.......", "..VWW.....", "...VVW....", "..........", "..VVW.....", ".VW.......", "vWv......."]),
+    banshee: at(2, ["..WW......", ".WVVW.....", "WVvVVW....", "WVvvVW....", ".WVvVW....", "WVvVW.....", "WVVvW.....", ".WVvW.....", "..WVW.....", ".WVW......", "..W......."]),
+    gorgon: at(2, [".VV.......", "VyVV......", "z..VV.....", "VV..VV....", "yVV.WV....", "z.VVVV....", "...WWVV...", ".VV..WV...", "VyVVVV....", "z..WW....."]),
+    fairy: at(2, ["WW........", "WVWW......", "WVvVWW....", ".WVyvVW...", ".WVVVVW...", "..WWVVW...", "..WVVW....", ".WVvVW....", ".WVyW.....", "..WVW.....", "..WW......"]),
+    angel: at(2, [".WW.......", "WVVWW.....", "WVVVVWW...", "WVvVVVW...", "WVvVvVW...", "WVvVvVW...", ".WvVvVW...", ".WvWvW....", "..W.WvW...", "....WW...."]),
+    demoness: at(1, ["W.........", "WW........", "WVWW......", "WVVVWW....", "WVvVVVW...", "WVvVvVW...", "WVvVvVW...", "WWvVvW....", "W.WvWW....", "W..W.W....", "...W......"]),
+  },
+  extras: {
+    vampire: at(0, [".........x", "......x.xg"]),
+    priestess: at(0, [".....xx.xx", "......xxxx"]),
+    banshee: at(0, [".....h..h.", "......hhhh"]),
+    gorgon: at(0, []),
+    fairy: at(0, [".....x..x.", "......x.xx", "......xzxz"]),
+    angel: at(0, [".....x..x.", "......xxxx", ".....x...."]),
+    demoness: at(0, ["...x......", "...xx.....", "....xx....", ".....y...."]),
+  },
+  weapon: {
+    vampire: [["l", 16, 4, 11], ["p", 15, 12, 12], ["p", 16, 12, 12], ["p", 17, 12, 12], ["n", 16, 13, 13], ["p", 16, 14, 14]],
+    priestess: [["n", 16, 5, 15], ["l", 15, 1, 3], ["l", 16, 0, 4], ["l", 17, 1, 3], ["l", 14, 2, 2], ["l", 18, 2, 2], ["q", 16, 2, 2]],
+    banshee: [["p", 15, 12, 12], ["p", 16, 12, 12], ["p", 17, 12, 12], ["l", 15, 13, 14], ["l", 16, 13, 14], ["l", 17, 13, 14], ["q", 16, 13, 13], ["p", 16, 15, 15]],
+    gorgon: [["n", 16, 5, 15], ["l", 14, 1, 3], ["l", 16, 0, 3], ["l", 18, 1, 3], ["p", 14, 4, 4], ["p", 15, 4, 4], ["p", 16, 4, 4], ["p", 17, 4, 4], ["p", 18, 4, 4]],
+    fairy: [["n", 16, 5, 15], ["l", 16, 1, 4], ["l", 15, 2, 3], ["l", 17, 2, 3], ["q", 16, 3, 3]],
+    angel: [["l", 16, 3, 11], ["p", 15, 12, 12], ["p", 16, 12, 12], ["p", 17, 12, 12], ["n", 16, 13, 14]],
+    demoness: [["n", 16, 2, 15], ["l", 17, 2, 6], ["q", 18, 1, 7], ["l", 15, 3, 5]],
+  },
+  // drawn last, one set for each beat; "_" rubs out
+  over: {
+    vampire: [{ ...at(1, ["y.y.......", ".y........"]) }, { ...at(1, [".y........", "y.y......."]) }],
+    banshee: [{ ...at(14, [".....AAAcA", "....A_A_B_"]) }, { ...at(14, [".....AAAcA", "....__A_AB"]) }],
+    gorgon: [{ ...at(0, ["....VV.VV.", "....yVVyVV"]), ...at(4, [".....k....", "......k...", ".....k....", "......k...", "..........", "......k..."]) }, { ...at(0, [".....VV.VV", ".....yV.yV"]), ...at(4, ["......k...", ".....k....", "......k...", ".....k....", "..........", ".....k...."]) }],
+  },
+  spots: {"vampire": [], "priestess": [["n", 11, 4, 4], ["n", 12, 4, 5], ["n", 11, 6, 6], ["z", 11, 5, 5]]},
+};
+const PALETTES = {
+  // a thorn-crowned warrior of the wild wood
+  fairy: { h: "#a8325e", H: "#6e1c40", k: "#d65c88", s: "#e9c6a8", S: "#b98a6c", e: "#3a1526", i: "#5dffb0", w: "#d8ffec", m: "#e0708c", b: "#e89a90", A: "#3f6b4a", B: "#22402c", T: "#b08a45", g: "#5dffb0", c: "#5a3a6e", C: "#3b2449", W: "#1f6f78", V: "#3fb3ad", v: "#8ce8d0", y: "#ffd76a", x: "#8a6a3c", z: "#e05a86", n: "#6b4a2c", l: "#9adfc4", q: "#eafff6", p: "#b08a45" },
+  // a horned warlord in blackened plate and brass
+  demoness: { h: "#3b2a5c", H: "#20153a", k: "#6b4fa0", s: "#ecc4ba", S: "#b5817c", e: "#1a0a18", i: "#ff5a1f", w: "#ffd27a", m: "#d6455c", b: "#c9807f", A: "#8f1822", B: "#4d0b14", T: "#c08a3a", g: "#ff7a2a", c: "#33242f", C: "#1f141d", W: "#4a1026", V: "#7c1c34", v: "#a83248", x: "#d8c8a8", y: "#8d7a5c", n: "#5b4a44", l: "#8b929e", q: "#d5dae2", p: "#c08a3a" },
+  // a winged saint in black and gold
+  angel: { h: "#e8e2d4", H: "#a89f8c", k: "#ffffff", s: "#efcdb0", S: "#bd9274", e: "#4a3a2c", i: "#4fc3ff", w: "#ffffff", m: "#e07386", b: "#eda597", A: "#3d4352", B: "#232733", T: "#e0b040", g: "#ff3b3b", c: "#a81c28", C: "#6f1019", W: "#8f9bb3", V: "#eef2fa", v: "#c3cde0", x: "#ffd24a", n: "#5a2a22", l: "#cfd8e6", q: "#ffffff", p: "#e0b040" },
+  // a red-robed priestess of the machine: brass, steel arms, one lens for an eye
+  priestess: { h: "#a3212b", H: "#6b121b", k: "#cf3f43", s: "#e3cdbf", S: "#a88f84", e: "#2a1a1e", i: "#58d0c0", w: "#d8fff8", m: "#d06878", b: "#dba097", A: "#7a1820", B: "#4a0d14", T: "#b98a3e", g: "#4dffc3", c: "#d9d0bd", C: "#a39a86", W: "#5c6672", V: "#98a3b0", v: "#4dffc3", x: "#b98a3e", z: "#ff3b30", n: "#4b545f", l: "#b98a3e", q: "#4dffc3", p: "#b98a3e" },
+  // a drifting ghost with a corpse-light lantern
+  banshee: { h: "#cfe6f5", H: "#7f9fc0", k: "#ffffff", s: "#b9d6e8", S: "#7d9dbb", e: "#1f3350", i: "#7df9ff", w: "#ffffff", m: "#4b6a9a", b: "#9dbbe0", A: "#6f93bd", B: "#46658f", T: "#a9c8e6", g: "#7df9ff", c: "#8fb2d6", C: "#5a7ba6", W: "#2b4468", V: "#456893", v: "#6f97c4", n: "#6b7688", l: "#3f4a5c", q: "#8dffcf", p: "#8a94a6" },
+  // green scales, a living crown and a bronze trident
+  gorgon: { h: "#2f7a3d", H: "#1b4a28", k: "#7cc95a", s: "#a9d08a", S: "#6d9a5c", e: "#17301c", i: "#ffc81f", w: "#fff3a0", m: "#b8476a", b: "#8fbf6a", A: "#8a6a2c", B: "#553f18", T: "#d9b04a", g: "#c04be0", c: "#5a2f78", C: "#3a1c50", W: "#1f5a30", V: "#46a04b", v: "#9ada6a", y: "#ffe14a", z: "#ff4a5a", n: "#6b5230", l: "#d9b04a", q: "#fff0b0", p: "#a87f30" },
+  // a pale queen in black and crimson, with a rapier and two bats
+  vampire: { h: "#30283f", H: "#1c1628", k: "#5d5078", s: "#eee3e6", S: "#b3a0ae", e: "#7d1f3a", i: "#ff2b45", w: "#ffffff", m: "#c22a48", b: "#dcb6c0", A: "#4a3358", B: "#2c1e38", T: "#c9ccd8", g: "#ff2b45", c: "#a3142c", C: "#6a0c1e", W: "#43283f", V: "#94162c", x: "#d8dbe6", y: "#7a5a8c", z: "#ff5a6a", n: "#5d5078", l: "#d5dae8", p: "#c9ccd8" },
+};
+function draw(art, who, { flap = 0, face = "open" } = {}) {
+  const colours = PALETTES[who], half = art.w / 2, px = Array.from({ length: art.h }, () => Array(art.w).fill(null));
+  const layer = (rows, dx = 0) => {
+    for (const [y, row] of Object.entries(rows)) for (let x = 0; x < half - dx; x++) if (row[x] !== ".") px[+y][x + dx] = px[+y][art.w - 1 - x - dx] = colours[row[x]] ?? null;
+  };
+  layer(art.wings[who], flap ? art.step : 0);
+  layer({ ...art.body, ...art.faces[face] });
+  layer(art.extras[who]);
+  layer(art.over[who]?.[flap ? 1 : 0] ?? {});
+  for (const [k, x, from, to] of [...(art.spots[who] ?? []), ...art.weapon[who]]) for (let y = from; y <= to; y++) px[y][x] = colours[k];
+  return px;
+}
+export const picture = (who, opts) => draw(BIG, who, opts);
+export const mini = (who, opts) => draw(MINI, who, opts);
