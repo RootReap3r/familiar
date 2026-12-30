@@ -1,18 +1,31 @@
+<div align="center">
+
+<img src="assets/familiars.svg" alt="The seven familiars, animated" width="656">
+
 # familiar
 
-A tiny pixel-art warrior woman who keeps you company beside the prompt in [Claude Code](https://claude.com/claude-code). Seven to choose from, in a grimdark fantasy style.
+**A tiny warrior woman to keep you company in [Claude Code](https://claude.com/claude-code).**
 
-![The seven familiars](assets/familiars.svg)
+She stands beside your prompt, flaps, blinks, and smiles when the work is done.
 
-## Install
+![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Seven characters](https://img.shields.io/badge/characters-7-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
 
-At the prompt of a terminal session:
+</div>
+
+## Summon her
+
+Paste this into Claude Code:
 
 ```
 /plugin install familiar --marketplace RootReap3r/familiar
 ```
 
-Answer `y` to add the marketplace, then pick a scope. From a shell instead:
+Answer `y`, press Enter, and she appears. Type `/familiar` to meet the next one.
+
+<details>
+<summary>From a shell, or in the desktop app</summary>
+
+From a shell:
 
 ```
 claude plugin install familiar --marketplace RootReap3r/familiar
@@ -20,46 +33,61 @@ claude plugin install familiar --marketplace RootReap3r/familiar
 
 In the desktop app: click **+** next to the prompt box, then **Plugins**, **Add marketplace** with `RootReap3r/familiar`, then **Add plugin**.
 
+She shows in the terminal's fullscreen layout and in the desktop app's Code tab, where there is room for her.
+
+</details>
+
+## Meet them
+
+<table>
+<tr>
+<td align="center" valign="top" width="25%"><img src="assets/fairy.svg" width="180" alt="Fairy"><br><b>Fairy</b><br><sub>Wild, proud and a little eerie</sub><br><br><i>“The forest spirits laugh at clocks that can't agree on the time.”</i><br><br><code>/familiar fairy</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/demoness.svg" width="180" alt="Demoness"><br><b>Demoness</b><br><sub>A warlord queen with dry wit</sub><br><br><i>“Clever of you to ambush the timezone bug after dark, and forty tests still stand.”</i><br><br><code>/familiar demoness</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/angel.svg" width="180" alt="Angel"><br><b>Angel</b><br><sub>Solemn, noble, on your side</sub><br><br><i>“Well done, steadfast one; the forty tests now stand in golden light.”</i><br><br><code>/familiar angel</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/priestess.svg" width="180" alt="Machine priestess"><br><b>Machine priestess</b><br><sub>Every fix is a sacred rite</sub><br><br><i>“The machine forgives your clock's heresy; forty green lights now testify.”</i><br><br><code>/familiar tech</code></td>
+</tr>
+<tr>
+<td align="center" valign="top" width="25%"><img src="assets/banshee.svg" width="180" alt="Banshee"><br><b>Banshee</b><br><sub>Mourns your failed tests</sub><br><br><i>“The timezone demon is slain, and my wailing heart grudgingly sings.”</i><br><br><code>/familiar banshee</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/gorgon.svg" width="180" alt="Gorgon"><br><b>Gorgon</b><br><sub>Deadpan, and her snakes have opinions</sub><br><br><i>“Forty tests passing, and my snakes grudgingly approve of the timezone fix.”</i><br><br><code>/familiar gorgon</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/vampire.svg" width="180" alt="Vampire queen"><br><b>Vampire queen</b><br><sub>Has seen centuries of bugs</sub><br><br><i>“Mortals and their clocks: the sun never once agreed with your local time.”</i><br><br><code>/familiar vampire</code></td>
+<td align="center" valign="middle" width="25%"><h3>?</h3><b>Yours</b><br><sub>Draw one and send her in</sub><br><br><a href="#draw-your-own">How to</a></td>
+</tr>
+</table>
+
+<div align="center"><sub>All seven reacting to the same fixed timezone bug.</sub></div>
+
 ## Commands
 
 | Type | What it does |
 | --- | --- |
 | `/familiar` | the next one |
-| `/familiar fairy` | thorn-crowned, wild and a little eerie |
-| `/familiar demoness` | a warlord queen with dry wit |
-| `/familiar angel` | solemn, noble, on your side |
-| `/familiar tech` | a machine priestess; every fix is a sacred rite |
-| `/familiar banshee` | mourns your failed tests |
-| `/familiar gorgon` | deadpan, and her snakes have opinions |
-| `/familiar vampire` | has seen centuries of bugs |
-| `/familiar mini`, `small`, `big` | her size |
-| `/familiar talk`, `quiet` | turn her remarks on or off |
-| `/familiar off` | hide her |
+| `/familiar vampire` | that one; short forms and nicknames work too: `vamp`, `ghost`, `medusa` |
+| `/familiar mini` · `small` · `big` | her size |
+| `/familiar talk` · `quiet` | turn her remarks on or off |
+| `/familiar off` | hide her, and bring back the built-in `/buddy` pet |
 
-Nicknames and short forms work too: `vamp`, `ghost`, `medusa`, `gor`.
+## Is she safe?
 
-## Remarks
+She is small enough to read in a few minutes, and she keeps to herself:
 
-They are **off** until you type `/familiar talk`. Then she may make one short remark after an answer, at most once a minute in each session, on the line under the prompt:
+- **She doesn't open your files, run programs or connect to websites.** There is no code for any of that, and nothing else gets installed with her.
+- **She is silent until you say so.** With `/familiar talk`, she may make one short remark after an answer, at most once a minute in each session, on the line under your prompt.
+- **What a remark costs:** one small call to Claude Haiku through your own Claude Code session. It sends the start of your last message and parts of Claude's answer, and it counts toward your usage. `/familiar quiet` stops it.
+- **She never holds up an answer.** She redraws once a second and nothing waits for her.
 
-> Gorgon: “Forty tests passing, and my snakes grudgingly approve of the timezone fix.”
->
-> Banshee: “The timezone demon is slain, and my wailing heart grudgingly sings.”
->
-> Vampire queen: “Mortals and their clocks: the sun never once agreed with your local time.”
+Found a problem? [Report it privately](https://github.com/RootReap3r/familiar/security/advisories/new). To remove her: `/plugin uninstall familiar@familiar`.
 
-Each remark is a small call to Claude Haiku through your own Claude Code session, so it counts toward your usage. It sends the start of your last message and parts of Claude's answer, and nothing goes anywhere else. Remarks are written by a model, so take them as the banter they are.
+## Draw your own
 
-## Good to know
+The art is plain text in [`hooks/pixels.ts`](hooks/pixels.ts): draw the left half with letters, and a palette gives each letter its colour. Her personality is one line in [`hooks/voice.ts`](hooks/voice.ts).
 
-- She shows in the terminal's fullscreen layout and in the desktop app's Code tab, where there is room for her.
-- While she is out she takes the spot of the built-in `/buddy` pet. `/familiar off` gives it back.
-- She redraws once a second and never holds up an answer.
+```
+claude --plugin-dir .      # try her
+claude plugin test .       # check her
+```
 
-## Make your own
-
-The art is plain text in `hooks/pixels.ts`: draw the left half with letters, and a palette gives each letter its colour. Personalities are one line each in `hooks/voice.ts`. Try your changes with `claude --plugin-dir .` and check them with `claude plugin test .`. Pull requests with new characters are welcome; please keep them original and family-friendly.
+New characters are welcome as pull requests. Please keep them original and family-friendly, and change only the art, names and personality; anything that reaches for files, programs or the network won't be merged.
 
 ## License
 
-MIT
+[MIT](LICENSE). Use her, change her, share her.
