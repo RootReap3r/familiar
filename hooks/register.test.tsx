@@ -32,7 +32,7 @@ test('the command switches who is there, and she moves', async ($, on) => {
   const run = (args: string) => $.command.run({ command: 'familiar', args } as Parameters<typeof $.command.run>[0])
   const ui = await $.ui.mount(CELL)
   expect(!!(await ui.find({ type: 'Text', text: /~/ }))).toBe(true)
-  for (const [name, mark] of [['demoness', /\^ ___ \^/], ['angel', /~===~/], ['priestess', /#=#=#/], ['banshee', /' ,,, '/], ['gorgon', /s~S~S/], ['Vampire', /\.\^\./], ['Tech', /#=#=#/], ['fairy', /,@,/]] as const) {
+  for (const [name, mark] of [['demoness', /\^ ___ \^/], ['angel', /~===~/], ['priestess', /#=#=#/], ['banshee', /' ,,, '/], ['gorgon', /s~S~S/], ['Vampire', /\.\^\./], ['mermaid', /\.o\.O\.o\./], ['Tech', /#=#=#/], ['fairy', /,@,/]] as const) {
     await run(name)
     expect(!!(await ui.find({ type: 'Text', text: mark }))).toBe(true)
   }
@@ -53,7 +53,7 @@ test('with room she is pixel art, small or big', async ($, on) => {
   const run = (args: string) => $.command.run({ command: 'familiar', args } as Parameters<typeof $.command.run>[0])
   const ui = await $.ui.mount({ ...CELL, props: { ...CELL.props, maxColumns: 60 } })
   expect(!!(await ui.find({ type: 'Text', text: /▀/ }))).toBe(true)
-  for (const args of ['mini', 'big', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'small', 'vampire', 'priestess', 'banshee', 'gorgon', 'fairy']) {
+  for (const args of ['mini', 'big', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid', 'small', 'vampire', 'priestess', 'banshee', 'gorgon', 'fairy']) {
     await run(args)
     expect(!!(await ui.find({ type: 'Text', text: /▀/ }))).toBe(true)
   }
@@ -160,6 +160,6 @@ test('the mini one is a full picture in every pose', async () => {
 })
 
 test('nicknames and short forms find the right one', async () => {
-  for (const [word, name] of [['Tech', 'priestess'], ['tech-priestess', 'priestess'], ['VAMP', 'vampire'], ['gor', 'gorgon'], ['demon', 'demoness'], ['ghost', 'banshee'], ['medusa', 'gorgon'], ['ang', 'angel']] as const) expect(whoIs(word)).toBe(name)
+  for (const [word, name] of [['Tech', 'priestess'], ['tech-priestess', 'priestess'], ['VAMP', 'vampire'], ['gor', 'gorgon'], ['demon', 'demoness'], ['ghost', 'banshee'], ['medusa', 'gorgon'], ['ang', 'angel'], ['mer', 'mermaid'], ['siren', 'mermaid']] as const) expect(whoIs(word)).toBe(name)
   for (const word of ['', 'a', 'xyz', 'constructor', 'toString', 'offf']) expect(whoIs(word)).toBe(undefined)
 })

@@ -4,10 +4,10 @@ import type { Who } from '../types'
 export type Sprite = { frames: readonly (readonly string[])[]; top: string; body: string; wings: string; hello: string }
 
 export const WIDTH = 13
-export const NAMES: readonly Who[] = ['fairy', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire']
+export const NAMES: readonly Who[] = ['fairy', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid']
 
 export const TITLES: Record<Who, string> = {
-  fairy: 'Fairy', demoness: 'Demoness', angel: 'Angel', priestess: 'Machine priestess', banshee: 'Banshee', gorgon: 'Gorgon', vampire: 'Vampire queen',
+  fairy: 'Fairy', demoness: 'Demoness', angel: 'Angel', priestess: 'Machine priestess', banshee: 'Banshee', gorgon: 'Gorgon', vampire: 'Vampire queen', mermaid: 'Mermaid',
 }
 
 export const SPRITES: Record<Who, Sprite> = {
@@ -81,13 +81,23 @@ export const SPRITES: Record<Who, Sprite> = {
       [" v   .^.   v ", " /\\ (FFF) /\\ ", " | \\/|v|\\/ | ", "/   )|_|(   \\", "\\__ /___\\ __/", "     \" \"     "],
     ],
   },
+  mermaid: {
+    top: '#e6c068',
+    body: '#f0705a',
+    wings: '#1f9fae',
+    hello: 'A splash, a glint of pearl. The mermaid surfaces.',
+    frames: [
+      ['   .o.O.o.   ', '   ~(FFF)~ | ', ' ~~\\/|o|\\/~| ', 'v v  )_(   | ', '\\Y__/vv/     ', ' \\____/  ~ ~ '],
+      ['   .o.O.o.   ', ' ~  (FFF) ~| ', '  ~\\/|o|\\/~| ', '     )_(   | ', 'v v_/vv/     ', '\\Y____/ ~ ~  '],
+    ],
+  },
 }
 
 // Other words for them; the start of a name works too.
 const NICKNAMES: Record<string, Who> = {
   tech: 'priestess', techpriestess: 'priestess', machine: 'priestess',
   vamp: 'vampire', dracula: 'vampire', ghost: 'banshee', medusa: 'gorgon', snake: 'gorgon', snakes: 'gorgon',
-  demon: 'demoness', devil: 'demoness', fae: 'fairy',
+  demon: 'demoness', devil: 'demoness', fae: 'fairy', siren: 'mermaid', fish: 'mermaid',
 }
 
 export function whoIs(asked: string): Who | undefined {

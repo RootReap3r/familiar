@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/familiars.svg" alt="The seven familiars, animated" width="656">
+<img src="assets/familiars.svg" alt="The eight familiars, animated" width="656">
 
 # familiar
 
@@ -8,7 +8,7 @@
 
 A pixel-art pet for your terminal: she stands at the bottom right, beside your prompt, flaps, blinks, and smiles when the work is done.
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Seven characters](https://img.shields.io/badge/characters-7-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
+![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Eight characters](https://img.shields.io/badge/characters-8-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
 
 </div>
 
@@ -50,18 +50,21 @@ She shows in the terminal's fullscreen layout and in the desktop app's Code tab,
 <td align="center" valign="top" width="25%"><img src="assets/banshee.svg" width="180" alt="Banshee"><br><b>Banshee</b><br><sub>Mourns your failed tests</sub><br><br><i>“The timezone demon is slain, and my wailing heart grudgingly sings.”</i><br><br><code>/familiar banshee</code></td>
 <td align="center" valign="top" width="25%"><img src="assets/gorgon.svg" width="180" alt="Gorgon"><br><b>Gorgon</b><br><sub>Deadpan, and her snakes have opinions</sub><br><br><i>“Forty tests passing, and my snakes grudgingly approve of the timezone fix.”</i><br><br><code>/familiar gorgon</code></td>
 <td align="center" valign="top" width="25%"><img src="assets/vampire.svg" width="180" alt="Vampire queen"><br><b>Vampire queen</b><br><sub>Has seen centuries of bugs</sub><br><br><i>“Mortals and their clocks: the sun never once agreed with your local time.”</i><br><br><code>/familiar vampire</code></td>
-<td align="center" valign="middle" width="25%"><h3>?</h3><b>Yours</b><br><sub>Draw one and send her in</sub><br><br><a href="#draw-your-own">How to</a></td>
+<td align="center" valign="top" width="25%"><img src="assets/mermaid.svg" width="180" alt="Mermaid"><br><b>Mermaid</b><br><sub>Guardian of the deep, a little mischievous</sub><br><br><i>“Calm waters at last, the night tide no longer fools our little tests.”</i><br><br><code>/familiar mermaid</code></td>
+</tr>
+<tr>
+<td align="center" colspan="4"><b>Yours?</b> <sub>Draw one and send her in.</sub> <a href="#draw-your-own">How to</a></td>
 </tr>
 </table>
 
-<div align="center"><sub>All seven reacting to the same fixed timezone bug.</sub></div>
+<div align="center"><sub>All eight reacting to the same fixed timezone bug.</sub></div>
 
 ## Commands
 
 | Type | What it does |
 | --- | --- |
 | `/familiar` | the next one |
-| `/familiar vampire` | that one; short forms and nicknames work too: `vamp`, `ghost`, `medusa` |
+| `/familiar vampire` | that one; short forms and nicknames work too: `vamp`, `ghost`, `medusa`, `siren` |
 | `/familiar mini` · `small` · `big` | her size |
 | `/familiar talk` · `quiet` | turn her remarks on or off |
 | `/familiar off` | hide her, and bring back the built-in `/buddy` pet |

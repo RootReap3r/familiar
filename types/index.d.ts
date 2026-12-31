@@ -1,4 +1,4 @@
-export type Who = 'fairy' | 'demoness' | 'angel' | 'priestess' | 'banshee' | 'gorgon' | 'vampire'
+export type Who = 'fairy' | 'demoness' | 'angel' | 'priestess' | 'banshee' | 'gorgon' | 'vampire' | 'mermaid'
 
 declare module 'claude-code' {
   interface PluginState {

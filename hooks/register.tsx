@@ -42,8 +42,8 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'familiar',
-      description: 'Your little companion: fairy, demoness, angel, tech, banshee, gorgon, vampire, talk, quiet, big, small, mini, or off',
-      argumentHint: '[fairy|demoness|angel|tech|banshee|gorgon|vampire|talk|quiet|big|small|mini|off]',
+      description: 'Your little companion: fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, talk, quiet, big, small, mini, or off',
+      argumentHint: '[fairy|demoness|angel|tech|banshee|gorgon|vampire|mermaid|talk|quiet|big|small|mini|off]',
     })
     const kept = await $.store.get('who')
     if (isWho(kept) || kept === 'off') await update($, who, () => kept)
@@ -79,7 +79,7 @@ export const register: Register = on => {
     }
     const now = await read($, who)
     const pick = asked === '' ? NAMES[(NAMES.findIndex(name => name === now) + 1) % NAMES.length] : asked === 'off' ? asked : whoIs(asked)
-    if (pick !== 'off' && !isWho(pick)) return { text: 'Pick one: /familiar fairy, demoness, angel, tech, banshee, gorgon, vampire, talk, quiet, big, small, mini, or off.' }
+    if (pick !== 'off' && !isWho(pick)) return { text: 'Pick one: /familiar fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, talk, quiet, big, small, mini, or off.' }
     await hush($)
     await update($, who, () => pick)
     await $.store.set('who', pick)

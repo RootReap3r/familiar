@@ -1,7 +1,7 @@
 // @ts-nocheck: plain drawing code, shared with previews
 // Grimdark pixel art. Each layer is a left half (the right is its mirror) plus
 // a palette; weapons are drawn on one side. Two pixels share a character cell.
-export const COMPANIONS = ["fairy", "demoness", "angel", "priestess", "banshee", "gorgon", "vampire"];
+export const COMPANIONS = ["fairy", "demoness", "angel", "priestess", "banshee", "gorgon", "vampire", "mermaid"];
 export const ART_W = 28, ART_H = 24, MINI_W = 20, MINI_H = 16;
 const at = (first, rows) => Object.fromEntries(rows.map((r, i) => [first + i, r]));
 // h H k hair, s S skin, e brow, i eye, w glint, m mouth, A B armour, T trim,
@@ -38,6 +38,7 @@ const BIG = {
     happy: at(6, [".......hhsssss", ".......hhseess", ".......hhesses"]),
   },
   wings: {
+    mermaid: at(6, ["W.............", "WW..W.........", "WVW.WW........", "WvVWVVW.......", ".WvVvVVW......", ".WVvVvVVW.....", "..WVvVvVW.....", "WWWVVvVVW.....", "WVvvVvVW......", ".WVVvVW.......", "..WWVVW.......", "....WW........"]),
     vampire: at(8, ["....WV........", "....WVV.......", "....WVVV......", ".....WVVV.....", ".....WWVVV....", "....WWWWVVV...", "....WWWVVVV...", "...WWWWVVVV...", "...WWWVVVVV...", "..WWWWVVVVV...", "..WWWWVVVVVV..", ".WWWWVVVVVVV..", ".WWWWVVVVVVV..", ".WWWVVVVVVV...", "WWWWVVVVVV....", "WW.WW.WW.W...."]),
     priestess: at(2, ["v.v...........", "VWV...........", ".VW...........", "..VW..........", "...VW.........", "...VW.........", "..VW..........", "..VW..........", "...VWW........", "....VVWW......", "......VVWW....", "..............", ".......VVW....", "...VVVVW......", "..VW..........", ".VW...........", "vWv...........", "V.V..........."]),
     banshee: at(3, ["....WW........", "..WWVW........", ".WVVVVW.......", "WVvVVVVW......", "WVvvVVVW......", ".WVvvVVVW.....", "..WVVvVVW.....", ".WVVvVVVW.....", "WVVvVVVW......", "WVvVVVW.......", ".WVvVW........", "..WVVW........", ".WVVW.........", "WVW...........", ".W............"]),
@@ -47,6 +48,7 @@ const BIG = {
     demoness: at(2, ["W.............", "WW............", "WVW...........", "WVVWW.........", "WVVVVWW.......", "WVvVVVVWW.....", "WVvVvVVVVW....", "WVvVvVvVVW....", "WVvVvVvVVW....", "WVvVvVvVVW....", "WWvVvVvVW.....", "W.WvWVvVW.....", "W..WW.WvW.....", "...W...WW.....", ".......W......"]),
   },
   extras: {
+    mermaid: at(0, [".......x...x.z", ".......xx.xxxg", ".......zxxzxxx"]),
     vampire: at(0, [".............x", "..........x.xg"]),
     priestess: at(0, [".......xx..xx.", ".......xxxxxxx", "......xx......"]),
     banshee: at(0, [".......h..h..h", "........hhhhhh"]),
@@ -56,6 +58,7 @@ const BIG = {
     demoness: at(0, [".....x........", ".....xx.......", ".....xxx......", "......yxx.....", ".......yyx...."]),
   },
   weapon: {
+    mermaid: [["n", 22, 11, 23], ["q", 22, 0, 9], ["l", 22, 2, 2], ["l", 22, 4, 4], ["l", 22, 6, 6], ["l", 22, 8, 8], ["l", 23, 5, 9], ["q", 23, 6, 6], ["q", 23, 8, 8], ["p", 21, 10, 10], ["p", 22, 10, 10], ["p", 23, 10, 10], ["p", 24, 9, 9], ["p", 20, 9, 9]],
     vampire: [["l", 22, 5, 16], ["p", 21, 17, 17], ["p", 22, 17, 17], ["p", 23, 17, 17], ["n", 22, 18, 19], ["p", 22, 20, 20]],
     priestess: [["n", 22, 5, 23], ["l", 21, 1, 5], ["l", 22, 1, 5], ["l", 23, 1, 5], ["l", 20, 3, 3], ["l", 24, 3, 3], ["l", 22, 0, 6], ["q", 22, 3, 3]],
     banshee: [["n", 22, 16, 17], ["p", 21, 18, 18], ["p", 22, 18, 18], ["p", 23, 18, 18], ["l", 21, 19, 21], ["l", 22, 19, 21], ["l", 23, 19, 21], ["q", 22, 19, 20], ["p", 22, 22, 22]],
@@ -66,9 +69,14 @@ const BIG = {
   },
   // drawn last, one set for each beat; "_" rubs out
   over: {
+    mermaid: [{ ...at(7, [".....v........", "....vVV.......", ".....vV......."]), ...at(17, ["......AB.hhHAA", "......sS.hHTTT", ".........h____", ".........H____", "........______", ".......____...", "..........__.."]) }, { ...at(7, ["....v.........", "....vVV.......", ".....vV......."]), ...at(17, ["......AB.hhHAA", "......sS.hHTTT", ".........h____", ".........H____", "........______", ".......____...", "..........__.."]) }],
     vampire: [{ ...at(1, ["y...y.........", "yyzyy.........", ".y.y.........."]), ...at(5, [".............h"]) }, { ...at(2, [".yzy..........", "yy.yy........."]), ...at(5, [".............h"]) }],
     banshee: [{ ...at(21, [".......AAAABcA", ".......A_A_A_B", "........_A__B_"]) }, { ...at(21, ["........AAABcA", ".......A_AA_B_", ".......A__A__B"]) }],
     gorgon: [{ ...at(0, ["......VV..VV..", "......yVV.yVV.", "........VV.VVV"]), ...at(6, [".......k......", "........k.....", ".......k......", "........k.....", ".......k......", "........k.....", "..............", "........k.....", ".........k....", "..........k..."]) }, { ...at(0, ["........VV..VV", "........yVV.yV", ".......VV.VVVV"]), ...at(6, ["........k.....", ".......k......", "........k.....", ".......k......", "........k.....", ".......k......", "..............", ".........k....", "........k.....", ".........k...."]) }],
+  },
+  // not mirrored, one set for each beat
+  whole: {
+    mermaid: [at(18, ["VV..VV......................", "VvVVvV....cvccccvc..........", ".VvvV.....ccvccvcc..........", "..VVc....cccCccccc..........", "...cccccccvcccccC...........", "....cCCcccccCCC............."]), at(19, ["VV...VV...cvccccvc..........", "VvV.VvV...ccvccvcc..........", ".VvvVV...cccCccccc..........", "..VVcccccccvccccC...........", "....cCCcccccCCC............."])],
   },
   spots: {"vampire": [["m", 12, 10, 10], ["m", 15, 10, 10], ["w", 12, 11, 11], ["w", 15, 11, 11]], "priestess": [["n", 15, 7, 9], ["n", 16, 7, 9], ["n", 17, 7, 9], ["n", 18, 8, 8], ["z", 16, 8, 8], ["z", 17, 8, 8]]},
 };
@@ -96,6 +104,7 @@ const MINI = {
     happy: at(4, [".....hhses", ".....hhess"]),
   },
   wings: {
+    mermaid: at(4, ["W.........", "WW.W......", "WvVWW.....", ".WvVVW....", ".WVvVW....", "WWVvVW....", "WVvVW.....", ".WWVW.....", "...W......"]),
     vampire: at(5, ["..WV......", "..WVV.....", "..WWVV....", "..WWWVV...", "..WWVVV...", ".WWWVVV...", ".WWVVVV...", ".WWVVVVV..", "WWWVVVV...", "WWVVVVV...", "W.WW.W...."]),
     priestess: at(1, ["v.v.......", "VWV.......", ".VW.......", "..VW......", "..VW......", ".VW.......", "..VWW.....", "...VVW....", "..........", "..VVW.....", ".VW.......", "vWv......."]),
     banshee: at(2, ["..WW......", ".WVVW.....", "WVvVVW....", "WVvvVW....", ".WVvVW....", "WVvVW.....", "WVVvW.....", ".WVvW.....", "..WVW.....", ".WVW......", "..W......."]),
@@ -105,6 +114,7 @@ const MINI = {
     demoness: at(1, ["W.........", "WW........", "WVWW......", "WVVVWW....", "WVvVVVW...", "WVvVvVW...", "WVvVvVW...", "WWvVvW....", "W.WvWW....", "W..W.W....", "...W......"]),
   },
   extras: {
+    mermaid: at(0, [".....x..x.", "......xxzg"]),
     vampire: at(0, [".........x", "......x.xg"]),
     priestess: at(0, [".....xx.xx", "......xxxx"]),
     banshee: at(0, [".....h..h.", "......hhhh"]),
@@ -114,6 +124,7 @@ const MINI = {
     demoness: at(0, ["...x......", "...xx.....", "....xx....", ".....y...."]),
   },
   weapon: {
+    mermaid: [["n", 16, 8, 15], ["q", 16, 0, 6], ["l", 16, 1, 1], ["l", 16, 3, 3], ["l", 16, 5, 5], ["p", 15, 7, 7], ["p", 16, 7, 7], ["p", 17, 7, 7]],
     vampire: [["l", 16, 4, 11], ["p", 15, 12, 12], ["p", 16, 12, 12], ["p", 17, 12, 12], ["n", 16, 13, 13], ["p", 16, 14, 14]],
     priestess: [["n", 16, 5, 15], ["l", 15, 1, 3], ["l", 16, 0, 4], ["l", 17, 1, 3], ["l", 14, 2, 2], ["l", 18, 2, 2], ["q", 16, 2, 2]],
     banshee: [["p", 15, 12, 12], ["p", 16, 12, 12], ["p", 17, 12, 12], ["l", 15, 13, 14], ["l", 16, 13, 14], ["l", 17, 13, 14], ["q", 16, 13, 13], ["p", 16, 15, 15]],
@@ -124,9 +135,14 @@ const MINI = {
   },
   // drawn last, one set for each beat; "_" rubs out
   over: {
+    mermaid: [{ ...at(5, ["...vV.....", "....V....."]), ...at(12, ["....shHTTT", "......____", "....._____", "....______"]) }, { ...at(5, ["...vV.....", "....V....."]), ...at(12, ["....shHTTT", "......____", "....._____", "....______"]) }],
     vampire: [{ ...at(1, ["y.y.......", ".y........"]) }, { ...at(1, [".y........", "y.y......."]) }],
     banshee: [{ ...at(14, [".....AAAcA", "....A_A_B_"]) }, { ...at(14, [".....AAAcA", "....__A_AB"]) }],
     gorgon: [{ ...at(0, ["....VV.VV.", "....yVVyVV"]), ...at(4, [".....k....", "......k...", ".....k....", "......k...", "..........", "......k..."]) }, { ...at(0, [".....VV.VV", ".....yV.yV"]), ...at(4, ["......k...", ".....k....", "......k...", ".....k....", "..........", ".....k...."]) }],
+  },
+  // not mirrored, one set for each beat
+  whole: {
+    mermaid: [at(12, ["V..V................", "VvVV...cvccvc.......", ".VVc..ccccccC.......", "...cccccvccC........"]), at(13, ["VV.VV..cvccvc.......", ".VvVc.ccccccC.......", "..VccccvccC........."])],
   },
   spots: {"vampire": [], "priestess": [["n", 11, 4, 4], ["n", 12, 4, 5], ["n", 11, 6, 6], ["z", 11, 5, 5]]},
 };
@@ -145,6 +161,8 @@ const PALETTES = {
   gorgon: { h: "#2f7a3d", H: "#1b4a28", k: "#7cc95a", s: "#a9d08a", S: "#6d9a5c", e: "#17301c", i: "#ffc81f", w: "#fff3a0", m: "#b8476a", b: "#8fbf6a", A: "#8a6a2c", B: "#553f18", T: "#d9b04a", g: "#c04be0", c: "#5a2f78", C: "#3a1c50", W: "#1f5a30", V: "#46a04b", v: "#9ada6a", y: "#ffe14a", z: "#ff4a5a", n: "#6b5230", l: "#d9b04a", q: "#fff0b0", p: "#a87f30" },
   // a pale queen in black and crimson, with a rapier and two bats
   vampire: { h: "#30283f", H: "#1c1628", k: "#5d5078", s: "#eee3e6", S: "#b3a0ae", e: "#7d1f3a", i: "#ff2b45", w: "#ffffff", m: "#c22a48", b: "#dcb6c0", A: "#4a3358", B: "#2c1e38", T: "#c9ccd8", g: "#ff2b45", c: "#a3142c", C: "#6a0c1e", W: "#43283f", V: "#94162c", x: "#d8dbe6", y: "#7a5a8c", z: "#ff5a6a", n: "#5d5078", l: "#d5dae8", p: "#c9ccd8" },
+  // a pearl-crowned guardian of the deep, with a narwhal-tusk lance
+  mermaid: { h: "#1f9fae", H: "#126070", k: "#6fe0dc", s: "#f0c8ae", S: "#bd8c7a", e: "#123848", i: "#2f8cff", w: "#ffffff", m: "#e0607c", b: "#f0a092", A: "#2f5f9e", B: "#1b3a68", T: "#e6c068", g: "#fff4e6", c: "#f0705a", C: "#b8404e", W: "#8a3f7a", V: "#e0608a", v: "#ffb08a", x: "#e6c068", z: "#fff4e6", n: "#8a5a6a", l: "#b9a88c", q: "#fff6e0", p: "#e6c068" },
 };
 function draw(art, who, { flap = 0, face = "open" } = {}) {
   const colours = PALETTES[who], half = art.w / 2, px = Array.from({ length: art.h }, () => Array(art.w).fill(null));
@@ -155,6 +173,7 @@ function draw(art, who, { flap = 0, face = "open" } = {}) {
   layer({ ...art.body, ...art.faces[face] });
   layer(art.extras[who]);
   layer(art.over[who]?.[flap ? 1 : 0] ?? {});
+  for (const [y, row] of Object.entries(art.whole?.[who]?.[flap ? 1 : 0] ?? {})) for (let x = 0; x < art.w; x++) if (row[x] !== ".") px[+y][x] = colours[row[x]] ?? null;
   for (const [k, x, from, to] of [...(art.spots[who] ?? []), ...art.weapon[who]]) for (let y = from; y <= to; y++) px[y][x] = colours[k];
   return px;
 }
