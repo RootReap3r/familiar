@@ -53,7 +53,7 @@ test('with room she is pixel art, small or big', async ($, on) => {
   const run = (args: string) => $.command.run({ command: 'familiar', args } as Parameters<typeof $.command.run>[0])
   const ui = await $.ui.mount({ ...CELL, props: { ...CELL.props, maxColumns: 60 } })
   expect(!!(await ui.find({ type: 'Text', text: /▀/ }))).toBe(true)
-  for (const args of ['mini', 'big', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid', 'small', 'vampire', 'priestess', 'banshee', 'gorgon', 'fairy']) {
+  for (const args of ['mini', 'big', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid', 'reaper', 'kitsune', 'necromancer', 'witch', 'random', 'small', 'vampire', 'priestess', 'banshee', 'gorgon', 'fairy']) {
     await run(args)
     expect(!!(await ui.find({ type: 'Text', text: /▀/ }))).toBe(true)
   }
@@ -140,6 +140,33 @@ test('she remarks on a finished answer, at most once a minute, and not when quie
   await ui.unmount()
 })
 
+test('left alone she dozes off and stops redrawing, and a prompt wakes her', async ($, on) => {
+  const clock = mock.clock(on)
+  mock.store(on)
+  on('command.register', () => ({ value: { command: 'familiar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('prompt.submit', (_, e) => ({ text: e.text }) as never)
+  on('turn.complete', (_, e) => ({ text: e.answer }))
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  const ui = await $.ui.mount(CELL)
+  const sees = async (text: RegExp) => !!(await ui.find({ type: 'Text', text }).catch(() => undefined))
+  await clock.advance(310_000)
+  for (let i = 0; i < 4; i++) {
+    expect(await sees(/-\.-/)).toBe(true) // asleep, and in the same pose each second
+    expect(await sees(/\*  ,@,  \./)).toBe(false)
+    await clock.advance(1000)
+  }
+  await $.prompt.submit({ text: 'hello' } as Parameters<typeof $.prompt.submit>[0])
+  await clock.advance(1000)
+  expect(await sees(/-\.-/)).toBe(false)
+  await clock.advance(900_000) // a long answer: she stays up for it
+  const seen = [await sees(/\*  ,@,  \./)]
+  await clock.advance(1000)
+  seen.push(await sees(/\*  ,@,  \./))
+  expect(seen.includes(true) && seen.includes(false)).toBe(true)
+  await ui.unmount()
+})
+
 test('a remark is tidied', async () => {
   expect(tidy(' "Hi\u001b[2J there" ')).toBe('Hi [2J there')
   expect(tidy('word '.repeat(60)).length <= 90).toBe(true)
@@ -160,6 +187,6 @@ test('the mini one is a full picture in every pose', async () => {
 })
 
 test('nicknames and short forms find the right one', async () => {
-  for (const [word, name] of [['Tech', 'priestess'], ['tech-priestess', 'priestess'], ['VAMP', 'vampire'], ['gor', 'gorgon'], ['demon', 'demoness'], ['ghost', 'banshee'], ['medusa', 'gorgon'], ['ang', 'angel'], ['mer', 'mermaid'], ['siren', 'mermaid']] as const) expect(whoIs(word)).toBe(name)
+  for (const [word, name] of [['Tech', 'priestess'], ['tech-priestess', 'priestess'], ['VAMP', 'vampire'], ['gor', 'gorgon'], ['demon', 'demoness'], ['ghost', 'banshee'], ['medusa', 'gorgon'], ['ang', 'angel'], ['mer', 'mermaid'], ['siren', 'mermaid'], ['grim', 'reaper'], ['fox', 'kitsune'], ['necro', 'necromancer'], ['cat', 'witch']] as const) expect(whoIs(word)).toBe(name)
   for (const word of ['', 'a', 'xyz', 'constructor', 'toString', 'offf']) expect(whoIs(word)).toBe(undefined)
 })

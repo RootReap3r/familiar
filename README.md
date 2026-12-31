@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/familiars.svg" alt="The eight familiars, animated" width="656">
+<img src="assets/familiars.svg" alt="The twelve familiars, animated" width="656">
 
 # familiar
 
@@ -8,7 +8,7 @@
 
 A pixel-art pet for your terminal: she stands at the bottom right, beside your prompt, flaps, blinks, and smiles when the work is done.
 
-![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Eight characters](https://img.shields.io/badge/characters-8-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
+![License: MIT](https://img.shields.io/badge/license-MIT-e0b040) ![Twelve characters](https://img.shields.io/badge/characters-12-c22a48) ![No dependencies](https://img.shields.io/badge/dependencies-none-3fb3ad) ![Remarks off by default](https://img.shields.io/badge/remarks-off_by_default-6b4fa0)
 
 </div>
 
@@ -53,18 +53,25 @@ She shows in the terminal's fullscreen layout and in the desktop app's Code tab,
 <td align="center" valign="top" width="25%"><img src="assets/mermaid.svg" width="180" alt="Mermaid"><br><b>Mermaid</b><br><sub>Guardian of the deep, a little mischievous</sub><br><br><i>“Calm waters at last, the night tide no longer fools our little tests.”</i><br><br><code>/familiar mermaid</code></td>
 </tr>
 <tr>
+<td align="center" valign="top" width="25%"><img src="assets/reaper.svg" width="180" alt="Reaper"><br><b>Reaper</b><br><sub>Very polite, here for the bugs</sub><br><br><i>“Midnight has nothing on a tricky timezone, but this one is finally put to rest.”</i><br><br><code>/familiar reaper</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/kitsune.svg" width="180" alt="Kitsune"><br><b>Kitsune</b><br><sub>A sly fox with a fan of tails</sub><br><br><i>“Timezones love to misbehave after dark, and you caught this sneaky little trickster.”</i><br><br><code>/familiar fox</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/necromancer.svg" width="180" alt="Necromancer"><br><b>Necromancer</b><br><sub>Raises dead code; her skeleton waves</sub><br><br><i>“Ha! A timezone ghost, banished from your tests after dark!”</i><br><br><code>/familiar necro</code></td>
+<td align="center" valign="top" width="25%"><img src="assets/witch.svg" width="180" alt="Witch"><br><b>Witch</b><br><sub>Every fix is a potion. Mind the cat</sub><br><br><i>“Midnight and clocks never mix well, so I approve this steady brew.”</i><br><br><code>/familiar witch</code></td>
+</tr>
+<tr>
 <td align="center" colspan="4"><b>Yours?</b> <sub>Draw one and send her in.</sub> <a href="#draw-your-own">How to</a></td>
 </tr>
 </table>
 
-<div align="center"><sub>All eight reacting to the same fixed timezone bug.</sub></div>
+<div align="center"><sub>All twelve reacting to the same fixed timezone bug.</sub></div>
 
 ## Commands
 
 | Type | What it does |
 | --- | --- |
 | `/familiar` | the next one |
-| `/familiar vampire` | that one; short forms and nicknames work too: `vamp`, `ghost`, `medusa`, `siren` |
+| `/familiar vampire` | that one; short forms and nicknames work too: `vamp`, `ghost`, `medusa`, `siren`, `fox`, `grim` |
+| `/familiar random` | a surprise |
 | `/familiar mini` · `small` · `big` | her size |
 | `/familiar talk` · `quiet` | turn her remarks on or off |
 | `/familiar off` | hide her, and bring back the built-in `/buddy` pet |
@@ -77,6 +84,7 @@ She is small enough to read in a few minutes, and she keeps to herself:
 - **She is silent until you say so.** With `/familiar talk`, she may make one short remark after an answer, at most once a minute in each session, on the line under your prompt.
 - **What a remark costs:** one small call to Claude Haiku through your own Claude Code session. It sends the start of your last message and parts of Claude's answer, and it counts toward your usage. `/familiar quiet` stops it.
 - **She never holds up an answer.** She redraws once a second and nothing waits for her.
+- **She naps.** After five minutes with nothing going on she closes her eyes and stops redrawing, until your next message.
 
 Found a problem? [Report it privately](https://github.com/RootReap3r/familiar/security/advisories/new). To remove her: `/plugin uninstall familiar@familiar`.
 
@@ -86,7 +94,7 @@ Found a problem? [Report it privately](https://github.com/RootReap3r/familiar/se
 
 **Can I have a different character than the built-in `/buddy`?** Yes. While a familiar is out she takes that spot, and `/familiar off` gives it back.
 
-**Does it slow Claude Code down?** Not noticeably: working out a picture takes a fraction of a millisecond, once a second.
+**Does it slow Claude Code down?** Not noticeably: working out a picture takes a fraction of a millisecond, each one is kept for next time, and she stops redrawing while she naps.
 
 **I can't see her.** She needs the terminal's fullscreen layout or the desktop app's Code tab, and a window with room to spare. Try `/familiar mini`, or `/reload-plugins`.
 

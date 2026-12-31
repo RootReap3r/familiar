@@ -4,10 +4,11 @@ import type { Who } from '../types'
 export type Sprite = { frames: readonly (readonly string[])[]; top: string; body: string; wings: string; hello: string }
 
 export const WIDTH = 13
-export const NAMES: readonly Who[] = ['fairy', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid']
+export const NAMES: readonly Who[] = ['fairy', 'demoness', 'angel', 'priestess', 'banshee', 'gorgon', 'vampire', 'mermaid', 'reaper', 'kitsune', 'necromancer', 'witch']
 
 export const TITLES: Record<Who, string> = {
   fairy: 'Fairy', demoness: 'Demoness', angel: 'Angel', priestess: 'Machine priestess', banshee: 'Banshee', gorgon: 'Gorgon', vampire: 'Vampire queen', mermaid: 'Mermaid',
+  reaper: 'Reaper', kitsune: 'Kitsune', necromancer: 'Necromancer', witch: 'Witch',
 }
 
 export const SPRITES: Record<Who, Sprite> = {
@@ -91,6 +92,46 @@ export const SPRITES: Record<Who, Sprite> = {
       ['   .o.O.o.   ', ' ~  (FFF) ~| ', '  ~\\/|o|\\/~| ', '     )_(   | ', 'v v_/vv/     ', '\\Y____/ ~ ~  '],
     ],
   },
+  reaper: {
+    top: '#6d6694',
+    body: '#d9d6ea',
+    wings: '#756da0',
+    hello: 'The reaper bows politely. She is only here for the bugs.',
+    frames: [
+      ['    .===.___ ', '   /(FFF)|  \\', '  / \\|v|/|   ', ' /  )|_|(|   ', ' \\_ /___\\|_  ', '   ~~~~~~~   '],
+      ['    .===.___ ', '   /(FFF)|  \\', '  / \\|v|/|   ', '/   )|_|(|   ', '\\__ /___\\|__ ', '  ~~ ~~~ ~~  '],
+    ],
+  },
+  kitsune: {
+    top: '#e8813a',
+    body: '#d8344a',
+    wings: '#e07a34',
+    hello: 'A flick of tails. The kitsune was here all along.',
+    frames: [
+      ['   /\\___/\\   ', '  (\\(FFF)/)  ', ' ((\\\\|x|//))*', '  ((_)_(_))  ', '    /___\\    ', '     " "     '],
+      ['   /\\___/\\   ', '(\\  (FFF)  /)', '  (\\\\|x|//)  ', ' ((__)_(__)) ', '    /___\\    ', '     " "     '],
+    ],
+  },
+  necromancer: {
+    top: '#ece4cc',
+    body: '#a0509c',
+    wings: '#7dff7a',
+    hello: 'The necromancer arrives. Her skeleton waves.',
+    frames: [
+      ['   ^.^o^.^ * ', '    (FFF)  8 ', '   \\/|v|\\/ | ', '.o. )|_|(  | ', '/|\\ /___\\  | ', '/ \\  " "   | '],
+      ['   ^.^o^.^  *', '    (FFF)  8 ', '   \\/|v|\\/ | ', '.o/ )|_|(  | ', '/|  /___\\  | ', '/ \\  " "   | '],
+    ],
+  },
+  witch: {
+    top: '#7a4cb4',
+    body: '#f0c04a',
+    wings: '#a98ae0',
+    hello: 'The witch lands her broom. The cat pretends not to care.',
+    frames: [
+      ['   __/^\\__   ', '    (FFF)  | ', '   \\/|~|\\/ | ', '^.^ )|_|(  | ', '(_)~/___\\ /|\\', '     " "  """'],
+      ['   __/^\\__   ', '    (FFF)  | ', '   \\/|~|\\/ | ', '^.^~)|_|(  | ', '(_) /___\\ /|\\', '     " "  """'],
+    ],
+  },
 }
 
 // Other words for them; the start of a name works too.
@@ -98,6 +139,7 @@ const NICKNAMES: Record<string, Who> = {
   tech: 'priestess', techpriestess: 'priestess', machine: 'priestess',
   vamp: 'vampire', dracula: 'vampire', ghost: 'banshee', medusa: 'gorgon', snake: 'gorgon', snakes: 'gorgon',
   demon: 'demoness', devil: 'demoness', fae: 'fairy', siren: 'mermaid', fish: 'mermaid',
+  grim: 'reaper', death: 'reaper', fox: 'kitsune', bones: 'necromancer', skeleton: 'necromancer', cat: 'witch',
 }
 
 export function whoIs(asked: string): Who | undefined {

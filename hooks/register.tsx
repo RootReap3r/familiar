@@ -14,6 +14,9 @@ const size = atom({ plugin: 'familiar', key: 'size' } as const, 'mini')
 const isQuiet = atom({ plugin: 'familiar', key: 'isQuiet' } as const, true)
 const says = atom({ plugin: 'familiar', key: 'says' } as const, '')
 const saysUntil = atom({ plugin: 'familiar', key: 'saysUntil' } as const, 0)
+const isAsleep = atom({ plugin: 'familiar', key: 'isAsleep' } as const, false)
+
+const NAP_S = 300 // this long with nothing going on and she dozes off: no more redraws
 
 type Run = { up: string | null; low: string | null; n: number }
 // Two pixels to a character; neighbours that look the same are drawn as one piece.
@@ -27,10 +30,33 @@ function runs(up: (string | null)[], low: (string | null)[]): Run[] {
   return out
 }
 
+// Each pose is worked out once and kept.
+const poses = new Map<string, Run[][]>()
+function pose(name: Who, isMini: boolean, look: { flap: number; face: string }): Run[][] {
+  const key = `${name}/${isMini}/${look.flap}/${look.face}`
+  let rows = poses.get(key)
+  if (!rows) {
+    const px = (isMini ? mini(name, look) : picture(name, look)) as (string | null)[][]
+    rows = Array.from({ length: px.length / 2 }, (_, y) => runs(px[y * 2]!, px[y * 2 + 1]!))
+    poses.set(key, rows)
+  }
+  return rows
+}
+
 type Speaker = Parameters<typeof update>[0] & { ui: { status: (text: string | undefined) => void } }
 async function hush($: Speaker) {
   await update($, says, () => '')
   $.ui.status(undefined)
+}
+
+let quietFor = 0
+let isBusy = false
+let isNapping = false
+async function wake($: Speaker) {
+  quietFor = 0
+  if (!isNapping) return
+  isNapping = false
+  await update($, isAsleep, () => false)
 }
 
 const isWho = (value: unknown): value is Who => NAMES.some(name => name === value)
@@ -42,8 +68,8 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'familiar',
-      description: 'Your little companion: fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, talk, quiet, big, small, mini, or off',
-      argumentHint: '[fairy|demoness|angel|tech|banshee|gorgon|vampire|mermaid|talk|quiet|big|small|mini|off]',
+      description: 'Your little companion: fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, reaper, kitsune, necromancer, witch, random, talk, quiet, big, small, mini, or off',
+      argumentHint: '[fairy|demoness|angel|tech|banshee|gorgon|vampire|mermaid|reaper|kitsune|necromancer|witch|random|talk|quiet|big|small|mini|off]',
     })
     const kept = await $.store.get('who')
     if (isWho(kept) || kept === 'off') await update($, who, () => kept)
@@ -53,7 +79,16 @@ export const register: Register = on => {
     let quiet = await $.store.get('isQuiet')
     if (typeof quiet !== 'boolean') await $.store.set('isQuiet', (quiet = kept === undefined))
     await update($, isQuiet, () => quiet === true)
+    await update($, isAsleep, () => false)
     $.clock.every(1000, async () => {
+      if (isNapping) return
+      quietFor = isBusy ? 0 : quietFor + 1
+      if (quietFor >= NAP_S && (await read($, says)) === '') {
+        isNapping = true
+        await update($, isAsleep, () => true)
+
+        return
+      }
       if ((await read($, who)) !== 'off') await update($, tick, n => n + 1)
       if ((await read($, says)) !== '' && (await read($, tick)) >= (await read($, saysUntil))) await hush($)
     })
@@ -64,6 +99,7 @@ export const register: Register = on => {
   // No name: on to the next one.
   on('command.run', { command: 'familiar' }, async ($, e) => {
     const asked = String(e.args ?? '').trim().toLowerCase()
+    await wake($)
     if (asked === 'big' || asked === 'small' || asked === 'mini') {
       await update($, size, () => asked)
       await $.store.set('size', asked)
@@ -78,8 +114,9 @@ export const register: Register = on => {
       return { text: asked === 'quiet' ? 'She will keep her thoughts to herself.' : 'She will chime in now and then. Each remark is a small Haiku call on your account.' }
     }
     const now = await read($, who)
-    const pick = asked === '' ? NAMES[(NAMES.findIndex(name => name === now) + 1) % NAMES.length] : asked === 'off' ? asked : whoIs(asked)
-    if (pick !== 'off' && !isWho(pick)) return { text: 'Pick one: /familiar fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, talk, quiet, big, small, mini, or off.' }
+    const others = NAMES.filter(name => name !== now)
+    const pick = asked === 'random' ? others[Math.floor(Math.random() * others.length)] : asked === '' ? NAMES[(NAMES.findIndex(name => name === now) + 1) % NAMES.length] : asked === 'off' ? asked : whoIs(asked)
+    if (pick !== 'off' && !isWho(pick)) return { text: 'Pick one: /familiar fairy, demoness, angel, tech, banshee, gorgon, vampire, mermaid, reaper, kitsune, necromancer, witch, random, talk, quiet, big, small, mini, or off.' }
     await hush($)
     await update($, who, () => pick)
     await $.store.set('who', pick)
@@ -90,6 +127,8 @@ export const register: Register = on => {
   on('turn.complete', async ($, e, next) => {
     const now = await read($, tick)
     if (e.agentId !== undefined) return next(e)
+    isBusy = false
+    await wake($)
     await update($, happyUntil, () => now + 5)
     if (e.reason === 'answer' && e.answer.trim() !== '') void remark(e.answer)
 
@@ -114,8 +153,10 @@ export const register: Register = on => {
     }
   })
 
-  on('prompt.submit', ($, e, next) => {
+  on('prompt.submit', async ($, e, next) => {
     lastPrompt = e.text
+    isBusy = true
+    await wake($)
 
     return next(e)
   })
@@ -136,22 +177,22 @@ export const register: Register = on => {
     const { Box, Text } = $.ui.resolve(e)
     const n = await read($, tick)
     const sprite = SPRITES[name]
-    const isHappy = n < (await read($, happyUntil))
+    const isNap = await read($, isAsleep)
+    const isHappy = !isNap && n < (await read($, happyUntil))
     // Too little room for the size picked: the mini one.
     const asked = await read($, size)
     const isMini = asked === 'mini' || e.props.maxColumns < ART_W
     const wide = isMini ? MINI_W : ART_W
     if (e.props.maxColumns >= wide) {
-      const look = { flap: n % 2, face: isHappy ? 'happy' : n % 7 === 6 ? 'closed' : 'open' }
-      const px = (isMini ? mini(name, look) : picture(name, look)) as (string | null)[][]
+      const look = { flap: isNap ? 0 : n % 2, face: isNap ? 'closed' : isHappy ? 'happy' : n % 7 === 6 ? 'closed' : 'open' }
       const rows = isMini ? MINI_H / 2 : asked === 'big' ? 12 : 7
 
       return (
         <Box width={wide} height={1}>
           <Box position="absolute" bottom={0} right={0} width={wide} flexDirection="column">
-            {Array.from({ length: rows }, (_, y) => (
+            {pose(name, isMini, look).slice(0, rows).map(row => (
               <Text>
-                {runs(px[y * 2]!, px[y * 2 + 1]!).map(({ up, low, n: span }) =>
+                {row.map(({ up, low, n: span }) =>
                   up && low ? (
                     <Text color={up} backgroundColor={low}>{'▀'.repeat(span)}</Text>
                   ) : up || low ? (
@@ -168,7 +209,7 @@ export const register: Register = on => {
     }
 
     // A narrow window: the little one made of letters.
-    const eyes = face(n, e.props.isWorking, isHappy)
+    const eyes = isNap ? '-.-' : face(n, e.props.isWorking, isHappy)
     const rows = sprite.frames[n % 2]!.map(row => row.replace('FFF', eyes))
 
     // The cell keeps its place; she stands in it and reaches up past the prompt.
